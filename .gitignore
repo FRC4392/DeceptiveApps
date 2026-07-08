@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# Editor and OS noise
+Thumbs.db
+*.swp
+*.swo
+
+# Local environment files
+.env
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Dependency/build artifacts in case tooling is added later
+node_modules/
+dist/
+build/

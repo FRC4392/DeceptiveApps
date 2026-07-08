@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A team dashboard for Deceivers Robotics apps and tools.">
+    <title>Deceivers App Dashboard</title>
+    <script>
+      (function () {
+        var storedTheme = null;
+        var theme = "light";
+
+        try {
+          storedTheme = localStorage.getItem("deceivers-dashboard-theme");
+        } catch (error) {
+          storedTheme = null;
+        }
+
+        if (storedTheme === "light" || storedTheme === "dark") {
+          theme = storedTheme;
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          theme = "dark";
+        }
+
+        document.documentElement.setAttribute("data-theme", theme);
+      }());
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="./assets/logo-mark.png">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./dashboard.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="dashboard-shell" aria-labelledby="page-title">
+        <header class="hero">
+          <img class="hero-watermark" src="./assets/logo-mark-white.png" alt="" aria-hidden="true">
+
+          <div class="brand-row">
+            <a class="brand-link" href="./" aria-label="Deceivers Robotics home">
+              <img src="./assets/logo-banner.png" alt="Deceivers Robotics FRC Team 4392">
+            </a>
+            <div class="brand-actions">
+              <span class="team-label">FRC TEAM 4392</span>
+              <label class="theme-toggle" for="theme-toggle">
+                <span id="theme-toggle-label" class="theme-toggle-text">Dark</span>
+                <input id="theme-toggle" class="theme-toggle-input" type="checkbox" role="switch" aria-label="Dark mode">
+                <span class="theme-toggle-track" aria-hidden="true">
+                  <span class="theme-toggle-thumb"></span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="hero-layout">
+            <div class="hero-copy">
+              <p class="eyebrow">TEAM APPS</p>
+              <h1 id="page-title">Deceivers App Dashboard</h1>
+            </div>
+
+            <div class="search-panel" role="search">
+              <label class="visually-hidden" for="app-search">Search apps</label>
+              <div class="search-field">
+                <span class="search-symbol" aria-hidden="true"></span>
+                <input id="app-search" type="search" autocomplete="off" placeholder="Search apps">
+              </div>
+              <p id="result-summary" class="result-summary" aria-live="polite">Loading apps...</p>
+            </div>
+          </div>
+        </header>
+
+        <section class="results-area" aria-label="Available apps">
+          <div id="status-message" class="status-message" hidden>
+            <img src="./assets/logo-mark.png" alt="" aria-hidden="true">
+            <h2 id="status-title">No apps found</h2>
+            <p id="status-detail">Try another search.</p>
+          </div>
+
+          <div id="apps-grid" class="apps-grid" aria-live="polite"></div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
